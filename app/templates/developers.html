@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Developers — Vocably{% endblock %}
+{% block page_name %}developers{% endblock %}
+{% block content %}
+<div class="shell developer-shell">
+  <section class="developer-hero">
+    <div><p class="eyebrow">Build with Vocably</p><h1>Language practice, <span>ready to connect.</span></h1><p class="hero-lede">Create a server-side API key, register event webhooks, and build your own learning experiences with the Vocably API.</p><a class="button button-primary" href="/docs">Open API docs <span aria-hidden="true">↗</span></a></div>
+    <div class="developer-art" aria-hidden="true"><span class="code-bracket">{ }</span><span class="code-spark">✦</span><span class="code-line line-one"></span><span class="code-line line-two"></span><span class="code-line line-three"></span></div>
+  </section>
+
+  <div class="developer-grid">
+    <section class="dev-card" aria-labelledby="keys-title">
+      <div class="dev-card-heading"><span class="dev-icon" aria-hidden="true">⌘</span><div><p class="eyebrow">Authentication</p><h2 id="keys-title">Create an API key</h2></div></div>
+      <p class="muted-copy">Keys are generated on the server. The secret is shown once, never stored in this browser, and only its SHA-256 hash is saved.</p>
+      <form id="key-form" class="form-card form-card-inset">
+        <label class="field"><span>Key name</span><input id="key-name" type="text" maxlength="60" value="My Vocably app" required></label>
+        <fieldset class="scope-fieldset"><legend>Permissions</legend><p>Choose only the scopes this key needs.</p>
+          {% for scope in api_scopes %}<label class="check-row"><input type="checkbox" name="key-scope" value="{{ scope }}" checked><span>{{ scope }}</span></label>{% endfor %}
+        </fieldset>
+        <button class="button button-primary full-button" type="submit">Create API key <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="key-output" class="dev-output" aria-live="polite"></div>
+      <p class="security-note"><span aria-hidden="true">▣</span> Never paste an API key into a public page or commit it to source control.</p>
+    </section>
+
+    <section class="dev-card" aria-labelledby="webhook-title">
+      <div class="dev-card-heading"><span class="dev-icon dev-icon-mint" aria-hidden="true">↗</span><div><p class="eyebrow">Event delivery</p><h2 id="webhook-title">Register a webhook</h2></div></div>
+      <p class="muted-copy">Vocably sends signed HTTPS events when words, quizzes or decks are created. Use a public HTTPS endpoint.</p>
+      <form id="webhook-form" class="form-card form-card-inset">
+        <label class="field"><span>HTTPS endpoint URL</span><input id="webhook-url" type="url" maxlength="1000" placeholder="https://your-domain.com/vocably-events" required></label>
+        <fieldset class="scope-fieldset"><legend>Events to receive</legend>
+          {% for event in webhook_events %}<label class="check-row"><input type="checkbox" name="webhook-event" value="{{ event }}" {% if event == 'vocabulary.generated' %}checked{% endif %}><span>{{ event }}</span></label>{% endfor %}
+        </fieldset>
+        <button class="button button-primary full-button" type="submit">Register webhook <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="webhook-secret-output" class="dev-output" aria-live="polite"></div>
+      <div id="webhook-list" class="webhook-list" aria-live="polite"><p class="quiet-empty">No webhooks registered in this browser yet.</p></div>
+    </section>
+  </div>
+
+  <section class="dev-callout"><div><p class="eyebrow">Friendly for small projects</p><h2>Start with one request.</h2><p>All API responses are JSON. Try a vocabulary request in the interactive docs, then subscribe to signed events when you are ready.</p></div><a class="button button-secondary" href="/docs">Browse all endpoints <span aria-hidden="true">↗</span></a></section>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Vocably — Learn any language{% endblock %}
+{% block page_name %}home{% endblock %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-sparkle" aria-hidden="true">✦</span> A better way to build a language habit</p>
+    <h1>Learn any language with <span>AI-powered practice.</span></h1>
+    <p class="hero-lede">Grow your vocabulary, get thoughtful feedback, and practice at your level—in the language you choose.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/practice">Start practicing <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/developers">Explore the API <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>あ</i><i>न</i><i>ñ</i></span><span>10 languages. Your pace. Your practice.</span></div>
+  </div>
+  <div class="hero-art" aria-label="A sample Vocably vocabulary card">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="floating-chip chip-top">✦ &nbsp; One useful word at a time</div>
+    <article class="sample-card">
+      <div class="sample-card-top"><span class="tiny-label">TODAY'S WORD</span><span class="level-pill">A2 · Spanish</span></div>
+      <p class="sample-word" data-language="es">aprovechar</p>
+      <p class="sample-pronunciation">/a.pɾo.βeˈtʃaɾ/ <span>verb</span></p>
+      <div class="sample-rule"></div>
+      <p class="sample-meaning">to make the most of</p>
+      <p class="sample-example" data-language="es">Quiero aprovechar el buen tiempo.</p>
+      <p class="sample-translation">I want to make the most of the good weather.</p>
+      <div class="sample-card-bottom"><span>✧ A little practice goes a long way</span><span class="mini-wave" aria-hidden="true">◖)))</span></div>
+    </article>
+    <div class="floating-chip chip-bottom"><span class="status-dot"></span> Your next review is ready</div>
+  </div>
+</section>
+
+<section class="section shell" aria-labelledby="features-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">Your language toolkit</p><h2 id="features-heading">Everything you need to keep going.</h2></div>
+    <p>From your first new word to a sentence that sounds natural, practice that meets you where you are.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon icon-indigo" aria-hidden="true">Aa</span><h3>Vocabulary that sticks</h3><p>Build level-aware word lists with examples, pronunciation and memory tips.</p><a href="/practice#vocabulary" class="card-link">Make a word list <span aria-hidden="true">→</span></a></article>
+    <article class="feature-card"><span class="feature-icon icon-mint" aria-hidden="true">↻</span><h3>Flashcards & quizzes</h3><p>Bring saved words back at just the right moment, then test what you know.</p><a href="/practice#flashcards" class="card-link">Practice and review <span aria-hidden="true">→</span></a></article>
+    <article class="feature-card"><span class="feature-icon icon-peach" aria-hidden="true">✎</span><h3>Feedback that helps</h3><p>Check a sentence or unpack a word with clear explanations in your language.</p><a href="/practice#sentence" class="card-link">Get helpful feedback <span aria-hidden="true">→</span></a></article>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="shell how-layout">
+    <div><p class="eyebrow">Simple by design</p><h2>Make a little progress, <span>every day.</span></h2><p class="muted-copy">No complicated setup. Just choose what you want to learn and start using it.</p></div>
+    <ol class="steps-list">
+      <li><span class="step-number">01</span><div><h3>Choose your languages</h3><p>Pick the language you are learning and the one you want explanations in.</p></div></li>
+      <li><span class="step-number">02</span><div><h3>Practice with purpose</h3><p>Generate words, check a sentence, or start a short quiz tailored to your level.</p></div></li>
+      <li><span class="step-number">03</span><div><h3>Save and come back</h3><p>Keep useful vocabulary in private decks and review it whenever you like.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section shell language-section" aria-labelledby="languages-heading">
+  <div class="section-heading compact-heading"><div><p class="eyebrow">Ten languages, any direction</p><h2 id="languages-heading">Learn the language you want.</h2></div><p>English is a learning language too. Choose any different language for helpful translations.</p></div>
+  <div class="language-strip">
+    {% for language in languages %}<span class="language-chip" data-language="{{ language.code }}"><span class="language-native">{{ language.native_name }}</span><span>{{ language.name }}</span></span>{% endfor %}
+  </div>
+  <div class="center-cta"><a class="button button-primary" href="/practice">Find your next word <span aria-hidden="true">→</span></a></div>
+</section>
+{% endblock %}
