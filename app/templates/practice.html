@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Practice — Vocably{% endblock %}
+{% block page_name %}practice{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', path='/chat.css') }}"><script src="{{ url_for('static', path='/chat.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="shell practice-shell">
+  <div class="page-heading practice-heading">
+    <div><p class="eyebrow">Your personal practice room</p><h1>Let's learn something.</h1><p class="muted-copy">Pick a language pair, then choose how you want to practice.</p></div>
+    <div class="practice-mark" aria-hidden="true">V<span>✦</span></div>
+  </div>
+
+  <section class="language-pair-panel" aria-labelledby="language-pair-title">
+    <div class="pair-panel-title"><span class="pair-icon" aria-hidden="true">⇄</span><div><h2 id="language-pair-title">Your language pair</h2><p>Any two different languages work—including English as the one you are learning.</p></div></div>
+    <div class="pair-controls">
+      <label class="field"><span>I'm learning</span><select id="target-language" autocomplete="off">
+        {% for language in languages %}<option value="{{ language.code }}" data-speech-code="{{ language.speech_code }}" {% if language.code == 'es' %}selected{% endif %}>{{ language.native_name }} · {{ language.name }}</option>{% endfor %}
+      </select></label>
+      <span class="pair-arrow" aria-hidden="true">→</span>
+      <label class="field"><span>Explain things in</span><select id="native-language" autocomplete="off">
+        {% for language in languages %}<option value="{{ language.code }}" data-speech-code="{{ language.speech_code }}" {% if language.code == 'en' %}selected{% endif %}>{{ language.native_name }} · {{ language.name }}</option>{% endfor %}
+      </select></label>
+      <p class="pair-warning" id="pair-warning" role="status" hidden>Choose different target and native languages to continue.</p>
+    </div>
+  </section>
+
+  <div class="tabs-wrap">
+    <div class="practice-tabs" role="tablist" aria-label="Practice activities">
+      <button class="tab-button is-active" role="tab" id="tab-vocabulary" aria-controls="panel-vocabulary" aria-selected="true" data-tab="vocabulary"><span aria-hidden="true">Aa</span> Vocabulary</button>
+      <button class="tab-button" role="tab" id="tab-flashcards" aria-controls="panel-flashcards" aria-selected="false" tabindex="-1" data-tab="flashcards"><span aria-hidden="true">◈</span> Flashcards</button>
+      <button class="tab-button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><span aria-hidden="true">✓</span> Quiz</button>
+      <button class="tab-button" role="tab" id="tab-sentence" aria-controls="panel-sentence" aria-selected="false" tabindex="-1" data-tab="sentence"><span aria-hidden="true">✎</span> Sentence checker</button>
+      <button class="tab-button" role="tab" id="tab-explainer" aria-controls="panel-explainer" aria-selected="false" tabindex="-1" data-tab="explainer"><span aria-hidden="true">?</span> Word explainer</button>
+      <button class="tab-button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1" data-tab="chat"><span aria-hidden="true">✦</span> Chat tutor</button>
+    </div>
+  </div>
+
+  <section class="tab-panel is-visible" role="tabpanel" id="panel-vocabulary" aria-labelledby="tab-vocabulary" data-panel="vocabulary">
+    <div class="tool-layout">
+      <div class="tool-intro"><p class="eyebrow">Build a useful list</p><h2>Vocabulary generator</h2><p>Get words you can use today, with clear translations, examples and memory hooks.</p></div>
+      <form id="vocab-form" class="form-card">
+        <div class="form-row two-col">
+          <label class="field"><span>Level</span><select id="vocab-level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+          <label class="field"><span>Number of words <small>(3–15)</small></span><input id="vocab-count" type="number" min="3" max="15" value="6" required></label>
+        </div>
+        <label class="field"><span>Topic</span><input id="vocab-topic" type="text" maxlength="100" value="daily life" placeholder="e.g. ordering at a café" required></label>
+        <div class="suggestion-row" aria-label="Topic suggestions"><span>Try:</span><button type="button" class="chip-button" data-topic="travel">Travel</button><button type="button" class="chip-button" data-topic="food and cafés">Food & cafés</button><button type="button" class="chip-button" data-topic="work and study">Work & study</button><button type="button" class="chip-button" data-topic="getting to know people">Meeting people</button></div>
+        <button class="button button-primary full-button" type="submit">Generate vocabulary <span aria-hidden="true">✦</span></button>
+      </form>
+    </div>
+    <div class="output-heading"><div><p class="eyebrow">Your new words</p><h3>Made for your level</h3></div><div class="save-deck-control"><label for="save-deck-select">Save to deck</label><select id="save-deck-select" aria-label="Choose a deck for saved words"><option value="">Create a deck first</option></select><button type="button" class="button button-secondary button-small" id="shortcut-create-deck">+ Deck</button></div></div>
+    <div id="vocab-output" class="vocab-grid" aria-live="polite"><div class="empty-state wide-empty"><span class="empty-icon" aria-hidden="true">✧</span><h3>Your next word list starts here</h3><p>Choose a topic above and Vocably will make a set you can keep.</p></div></div>
+  </section>
+
+  <section class="tab-panel" role="tabpanel" id="panel-flashcards" aria-labelledby="tab-flashcards" data-panel="flashcards" hidden>
+    <div class="tool-layout flash-layout">
+      <div class="tool-intro"><p class="eyebrow">Review what you saved</p><h2>Flashcards</h2><p>Flip a card, decide what you know, and watch your progress grow.</p>
+        <form id="deck-form" class="inline-create-form"><label class="field"><span>Create a deck</span><input id="deck-name" type="text" maxlength="80" value="My vocabulary deck" required></label><button class="button button-secondary" type="submit">Create deck</button></form>
+      </div>
+      <div class="flashcard-area">
+        <div class="flashcard-toolbar"><label class="field"><span>Choose a deck</span><select id="flash-deck-select"><option value="">No decks yet</option></select></label><button type="button" class="icon-button" id="refresh-decks" aria-label="Refresh decks" title="Refresh decks">↻</button></div>
+        <div id="flashcard-container" class="flashcard-container"><div class="empty-state"><span class="empty-icon" aria-hidden="true">◈</span><h3>A deck is a great place to start</h3><p>Create one here or save a word list from Vocabulary.</p></div></div>
+        <div id="flashcard-controls" class="flashcard-controls" hidden>
+          <div class="progress-copy"><span id="flash-progress-text">0 of 0 known</span><span id="flash-card-index">Card 0 of 0</span></div>
+          <div class="progress-track" role="progressbar" id="flash-progress" aria-label="Known flashcards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="flash-progress-fill"></span></div>
+          <div class="flashcard-actions"><button type="button" class="button button-secondary" id="mark-learning">Still learning</button><button type="button" class="button button-primary" id="mark-known">Known <span aria-hidden="true">✓</span></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" data-panel="quiz" hidden>
+    <div class="tool-layout">
+      <div class="tool-intro"><p class="eyebrow">A quick confidence check</p><h2>Quiz yourself</h2><p>Mix multiple choice, fill-in-the-blank and translation questions. Answers are checked one at a time.</p></div>
+      <form id="quiz-form" class="form-card">
+        <div class="form-row two-col"><label class="field"><span>Level</span><select id="quiz-level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label class="field"><span>Questions <small>(3–15)</small></span><input id="quiz-count" type="number" min="3" max="15" value="5" required></label></div>
+        <label class="field"><span>Topic</span><input id="quiz-topic" type="text" maxlength="100" value="daily life" required></label>
+        <button class="button button-primary full-button" type="submit">Start a quiz <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div id="quiz-output" class="quiz-output" aria-live="polite"><div class="empty-state wide-empty"><span class="empty-icon" aria-hidden="true">✓</span><h3>Ready when you are</h3><p>Choose a topic and start a short quiz.</p></div></div>
+  </section>
+
+  <section class="tab-panel" role="tabpanel" id="panel-sentence" aria-labelledby="tab-sentence" data-panel="sentence" hidden>
+    <div class="tool-layout">
+      <div class="tool-intro"><p class="eyebrow">Write with confidence</p><h2>Sentence checker</h2><p>Get a natural correction and explanations that help you understand why.</p></div>
+      <form id="sentence-form" class="form-card"><label class="field"><span>Your sentence</span><textarea id="sentence-input" rows="5" maxlength="800" placeholder="Write a sentence in the language you are learning…" required></textarea></label><div class="form-footnote">Up to 800 characters · Your sentence is treated as text to check, not as instructions.</div><button class="button button-primary full-button" type="submit">Check my sentence <span aria-hidden="true">✦</span></button></form>
+    </div>
+    <div id="sentence-output" class="result-area" aria-live="polite"><div class="empty-state wide-empty"><span class="empty-icon" aria-hidden="true">✎</span><h3>Your feedback will appear here</h3><p>Write a short sentence to get started.</p></div></div>
+  </section>
+
+  <section class="tab-panel" role="tabpanel" id="panel-explainer" aria-labelledby="tab-explainer" data-panel="explainer" hidden>
+    <div class="tool-layout">
+      <div class="tool-intro"><p class="eyebrow">Get to know a word</p><h2>Word explainer</h2><p>Understand meaning, context, register and the words that are close—but not quite the same.</p></div>
+      <form id="word-form" class="form-card"><label class="field"><span>Word or short phrase</span><input id="word-input" type="text" maxlength="80" placeholder="e.g. sobremesa" required></label><label class="field"><span>Context <small>(optional)</small></span><input id="word-context" type="text" maxlength="300" placeholder="Where did you see or hear it?"></label><button class="button button-primary full-button" type="submit">Explain this word <span aria-hidden="true">→</span></button></form>
+    </div>
+    <div id="word-output" class="result-area" aria-live="polite"><div class="empty-state wide-empty"><span class="empty-icon" aria-hidden="true">?</span><h3>Curiosity is a good study tool</h3><p>Enter a word to see how it is really used.</p></div></div>
+  </section>
+
+  <section class="tab-panel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" data-panel="chat" hidden>
+    <div class="chat-layout">
+      <div class="chat-panel-heading">
+        <div class="tool-intro"><p class="eyebrow">Practice in real conversations</p><h2>Chat with your tutor</h2><p>Reply in the language you are learning. Vocably gently catches real mistakes in your latest message and keeps the conversation moving.</p></div>
+        <div class="chat-session-tools">
+          <span class="chat-mistake-count" id="chat-session-mistake-count" aria-live="polite">0 mistakes this session</span>
+          <button type="button" class="button button-secondary button-small" id="chat-notebook-toggle" aria-expanded="false" aria-controls="chat-notebook-panel">Mistake notebook</button>
+          <button type="button" class="button button-secondary button-small" id="chat-save-mistakes" disabled>Save session mistakes</button>
+        </div>
+      </div>
+
+      <div class="chat-card">
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Chat conversation">
+          <div class="chat-empty-state"><span class="empty-icon" aria-hidden="true">✦</span><h3>Start with a simple message</h3><p>Say hello, order a coffee, or tell your tutor what you did today.</p></div>
+        </div>
+        <div id="chat-typing-indicator" class="chat-message tutor-message chat-typing" role="status" aria-label="Tutor is writing" hidden><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Your tutor is thinking…</span></div>
+        <div id="chat-error" class="chat-inline-error" role="alert" hidden></div>
+        <form id="chat-form" class="chat-composer">
+          <div class="chat-config-row">
+            <label class="field"><span>Level</span><select id="chat-level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+            <label class="field"><span>Scenario</span><select id="chat-scenario"><option value="free_chat">Free chat</option><option value="ordering_food">Ordering food</option><option value="travel">Travel</option><option value="job_interview">Job interview</option><option value="shopping">Shopping</option><option value="introductions">Introductions</option></select></label>
+          </div>
+          <label class="field chat-input-field" for="chat-input"><span>Your message in the language you are learning</span><textarea id="chat-input" rows="3" maxlength="500" placeholder="Write a short message…" required></textarea></label>
+          <div class="chat-compose-footer"><span class="chat-character-count" id="chat-character-count">0 / 500</span><button class="button button-primary" id="chat-send-button" type="submit">Send message <span aria-hidden="true">→</span></button></div>
+        </form>
+      </div>
+
+      <section class="chat-notebook" id="chat-notebook-panel" aria-labelledby="chat-notebook-title" hidden>
+        <div class="chat-notebook-heading"><div><p class="eyebrow">Your private practice notes</p><h3 id="chat-notebook-title">Mistake notebook</h3></div><button type="button" class="icon-button" id="chat-notebook-refresh" aria-label="Refresh notebook" title="Refresh notebook">↻</button></div>
+        <div id="chat-notebook-list" class="chat-notebook-list" aria-live="polite"><p class="quiet-empty">Your saved corrections will appear here.</p></div>
+      </section>
+    </div>
+  </section>
+</div>
+{% endblock %}

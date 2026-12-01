@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <meta name="description" content="Vocably helps you learn languages with AI-powered vocabulary, quizzes, flashcards and feedback.">
+  <title>{% block title %}Vocably — language practice{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{% block page_name %}site{% endblock %}">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Vocably home">Vocably<span class="wordmark-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Home</a>
+      <a href="/practice" {% if request.url.path == '/practice' %}aria-current="page"{% endif %}>Practice</a>
+      <a href="/developers" {% if request.url.path == '/developers' %}aria-current="page"{% endif %}>Developers</a>
+      <a href="/docs">API docs</a>
+    </nav>
+    <a class="button button-small button-primary header-cta" href="/practice">Start practicing <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="/">Vocably<span class="wordmark-dot">.</span></a>
+    <p>Small daily practice. Real language confidence.</p>
+    <div class="footer-links"><a href="/practice">Practice</a><a href="/developers">Developers</a><a href="/docs">API docs</a></div>
+  </footer>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    window.VOCABLY_LANGUAGES = {{ languages | tojson }};
+    window.VOCABLY_API_SCOPES = {{ api_scopes | tojson }};
+    window.VOCABLY_WEBHOOK_EVENTS = {{ webhook_events | tojson }};
+  </script>
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocably Tutor</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body class="sidepanel-page">
+  <header class="panel-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>Vocably</strong><span>Language tutor</span></div></div>
+    <button id="open-options" class="icon-button" type="button" title="Open extension settings" aria-label="Open extension settings">⚙</button>
+  </header>
+
+  <main class="panel-main">
+    <div class="settings-row">
+      <label><span>Learning</span><select id="target-language" aria-label="Target language"></select></label>
+      <label><span>Explain in</span><select id="native-language" aria-label="Native language"></select></label>
+    </div>
+    <div class="settings-row settings-row-small">
+      <label><span>Level</span><select id="level" aria-label="CEFR level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+      <label><span>Scenario</span><select id="scenario" aria-label="Conversation scenario"><option value="free_chat">Free chat</option><option value="ordering_food">Ordering food</option><option value="travel">Travel</option><option value="job_interview">Job interview</option><option value="shopping">Shopping</option><option value="introductions">Introductions</option></select></label>
+    </div>
+    <p id="pair-warning" class="warning" role="status" hidden>Choose different target and native languages.</p>
+
+    <div id="setup-notice" class="notice" hidden>
+      <strong>One quick setup</strong>
+      <p>Add your backend URL and a <code>chat:write</code>-only API key in extension settings.</p>
+      <button id="setup-button" class="button button-secondary" type="button">Open settings</button>
+    </div>
+
+    <section id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation">
+      <div class="empty-state"><span aria-hidden="true">✦</span><h1>Practice one message at a time</h1><p>Type a message or use “Check with Vocably” on selected text.</p></div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <form id="chat-form" class="composer">
+      <label class="sr-only" for="message">Message in target language</label>
+      <textarea id="message" rows="3" maxlength="500" placeholder="Write in your target language…" required></textarea>
+      <div class="composer-footer"><span id="character-count">0 / 500</span><button id="send-button" class="button button-primary" type="submit">Send <span aria-hidden="true">→</span></button></div>
+    </form>
+    <p class="privacy-note">Your API key is sent only to your configured Vocably backend. Never enter a Gemini key here.</p>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Vocably Language Tutor",
+  "version": "1.0.0",
+  "description": "Practice a language with Vocably from Chrome's side panel.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "contextMenus"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Open Vocably tutor"
+  }
+}
